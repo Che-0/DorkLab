@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Catálogo educativo de OSINT pasivo con 300 Google Dorks categorizados, personalizables y listos para copiar y probar en Google.">
+  <title>DORKLAB // Plataforma Educativa de OSINT y Google Dorks</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#catalogo">Saltar al catálogo de dorks</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="36" height="36" fill="none">
+            <polygon points="18,2 32,10 32,26 18,34 4,26 4,10" stroke="#9fef00" stroke-width="2" fill="#141d2b"/>
+            <polygon points="18,9 26,13.5 26,22.5 18,27 10,22.5 10,13.5" stroke="#9fef00" stroke-width="1.5" fill="rgba(159,239,0,0.12)"/>
+            <circle cx="18" cy="18" r="3" fill="#9fef00"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>DORKLAB <span class="brand-tag">OSINT</span></h1>
+          <p class="brand-subtitle">Catálogo educativo de operadores avanzados de búsqueda en Google</p>
+        </div>
+      </div>
+
+      <nav class="header-nav" aria-label="Navegación principal">
+        <a href="#catalogo" class="nav-link">Catálogo</a>
+        <a href="#guia-operadores" class="nav-link">Guía de Operadores</a>
+        <div class="header-stats" aria-label="Resumen del catálogo">
+          <span class="stat-pill"><strong id="stat-categories">20</strong> tópicos</span>
+          <span class="stat-pill"><strong id="stat-total-dorks">300</strong> dorks</span>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="ethical-banner" role="note" aria-label="Aviso de uso ético y educativo">
+      <div class="ethical-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2L3 6v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V6l-9-4z"/>
+          <path d="M12 8v4"/>
+          <circle cx="12" cy="16" r="0.8" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="ethical-content">
+        <strong>Aviso de uso ético y educativo:</strong> Esta plataforma está diseñada para aprender OSINT pasivo (recopilación de información pública ya indexada por buscadores). Utiliza estas consultas únicamente con fines académicos, auditorías propias o pruebas con autorización explícita y respetando las leyes vigentes.
+      </div>
+    </section>
+
+    <section class="control-panel" aria-label="Configuración de objetivo y búsqueda">
+      <div class="controls-grid">
+        <div class="control-group">
+          <label for="target-input" class="control-label">
+            Dominio o palabra objetivo global
+            <span class="label-hint">Sustituye automáticamente todos los dorks</span>
+          </label>
+          <div class="input-wrapper">
+            <span class="input-prefix" aria-hidden="true">TARGET&gt;</span>
+            <input
+              type="text"
+              id="target-input"
+              class="text-input mono-input"
+              value="ejemplo.com"
+              placeholder="ejemplo.com"
+              autocomplete="off"
+              spellcheck="false"
+              aria-describedby="target-help"
+            >
+            <button type="button" id="reset-target-btn" class="input-clear-btn" title="Restablecer objetivo a ejemplo.com" aria-label="Restablecer objetivo">
+              Reset
+            </button>
+          </div>
+          <div class="target-presets" id="target-help">
+            <span>Ejemplos rápidos:</span>
+            <button type="button" class="preset-chip" data-target="ejemplo.com">ejemplo.com</button>
+            <button type="button" class="preset-chip" data-target="nasa.gov">nasa.gov</button>
+            <button type="button" class="preset-chip" data-target="mit.edu">mit.edu</button>
+            <button type="button" class="preset-chip" data-target="gob.mx">gob.mx</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="search-input" class="control-label">
+            Buscar en el catálogo
+            <span class="label-hint">Filtra por título, operador o explicación</span>
+          </label>
+          <div class="input-wrapper">
+            <span class="input-prefix" aria-hidden="true">BUSCAR</span>
+            <input
+              type="search"
+              id="search-input"
+              class="text-input"
+              placeholder="Ej: filetype:pdf, github, login, nube, backup..."
+              autocomplete="off"
+              aria-label="Buscar dorks por título, sintaxis o descripción"
+            >
+            <button type="button" id="clear-search-btn" class="input-clear-btn hidden" title="Limpiar búsqueda" aria-label="Limpiar búsqueda">
+              ×
+            </button>
+          </div>
+          <p class="search-tip">Consejo: pulsa <kbd>/</kbd> para ir rápido al buscador o combina una palabra clave con una categoría.</p>
+        </div>
+      </div>
+
+      <div class="filters-section">
+        <div class="filters-header">
+          <span class="filters-title">Filtrar por categoría OSINT</span>
+          <button type="button" id="clear-all-filters-btn" class="link-button hidden">Limpiar filtros</button>
+        </div>
+        <div id="category-filters" class="category-filters" role="group" aria-label="Filtros por categoría"></div>
+      </div>
+    </section>
+
+    <section id="catalogo" class="catalog-section" aria-label="Catálogo de Google Dorks">
+      <div class="results-bar">
+        <div id="results-summary" class="results-summary" aria-live="polite">
+          Mostrando <strong>300</strong> de <strong>300</strong> dorks
+        </div>
+        <div class="active-target-indicator">
+          Objetivo activo: <code id="active-target-badge">ejemplo.com</code>
+        </div>
+      </div>
+
+      <div id="dorks-grid" class="dorks-grid"></div>
+
+      <div id="empty-state" class="empty-state hidden" role="status">
+        <h3>No se encontraron dorks con esos filtros</h3>
+        <p>Prueba con otra palabra clave o vuelve a mostrar todas las categorías del catálogo.</p>
+        <button type="button" id="empty-reset-btn" class="btn btn-copy">Ver todos los dorks</button>
+      </div>
+    </section>
+
+    <section id="guia-operadores" class="glossary-section" aria-labelledby="glossary-heading">
+      <div class="section-heading">
+        <h2 id="glossary-heading">Guía rápida y glosario de operadores básicos</h2>
+        <p>Aprende qué hace cada operador de Google Search para construir o adaptar tus propias búsquedas de OSINT pasivo. Los ejemplos se actualizan con tu objetivo actual.</p>
+      </div>
+      <div id="glossary-grid" class="glossary-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>DORKLAB // OSINT</strong> — Proyecto escolar de búsqueda avanzada e inteligencia en fuentes abiertas (OSINT pasivo).</p>
+      <p class="footer-note">Ejecución 100% local en navegador, sin rastreadores ni servidores externos.</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="dorks-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
