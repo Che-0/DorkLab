@@ -9,7 +9,7 @@
 
 Aplicación web estática de **OSINT pasivo educativo** que centraliza, categoriza y explica **300 Google Dorks únicos** distribuidos en **20 categorías**. Está pensada para estudiantes y principiantes que desean comprender cómo funcionan los operadores avanzados de búsqueda de Google y ejecutar consultas personalizadas desde un solo lugar, sin instalaciones ni servidores externos.
 
-
+> **Demo (GitHub Pages):** `https://che-0.dev/DorkLab/#catalogo` 
 
 ---
 
